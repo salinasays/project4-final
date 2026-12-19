@@ -14,9 +14,10 @@
 
 ### Home
 
-- Large editorial hero featuring the working title and `images/nyc/Kru.jpg`.
+- Large editorial hero featuring the working title and `assets/nyc/Kru.jpg`.
 - Short introduction to the food-focused travel guide.
 - Three repeated feature cards: Places I've Visited, a city-detail entry, and Favorite Bites.
+- Includes the `assets/japan/tokyo1a.mp4` Tokyo video with native playback controls.
 - Primary links to About and the featured content.
 - No filter on this page.
 
@@ -37,9 +38,10 @@
 
 - Shared `destination.html` template selected by a `city` query parameter.
 - Dedicated city detail for NYC, Mexico City, Madrid, Barcelona, Tokyo, Kyoto, Paris, New Orleans, London, Oslo, Malmo, Copenhagen, Dublin, Galway, Guangzhou, Taipei, Singapore and Hong Kong.
-- Displays a featured image, city/country copy and a photo gallery from the applicable `images` folder.
+- Displays a featured image, city/country copy and a photo gallery from the applicable `assets` folder.
 - Gallery photos are uniformly sized and have configurable captions.
 - Cards from Places I've Visited open the matching city detail.
+- The Tokyo city detail includes `assets/japan/tokyo1a.mp4`.
 - City Bite Detail is not in the main menu.
 
 ### Favorite Bites

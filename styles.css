@@ -109,6 +109,24 @@ h2 {
     background-position: center;
 }
 
+.media-section {
+    padding: 70px 8vw;
+    background: white;
+}
+
+.media-section h2 {
+    margin-bottom: 24px;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+.site-video {
+    width: 100%;
+    max-height: 720px;
+    display: block;
+    background: #000;
+    object-fit: cover;
+}
+
 .button {
     width: fit-content;
     margin-top: 18px;
@@ -384,6 +402,7 @@ h2 {
     .hero, .intro, .split, .destination-grid { grid-template-columns: 1fr; }
     .hero-image { min-height: 380px; grid-row: 1; }
     .hero-copy { padding: 55px 7vw; }
+    .media-section { padding: 65px 7vw; }
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .intro { gap: 20px; padding: 65px 7vw; }
     .section { padding: 65px 7vw; }
@@ -408,6 +427,7 @@ h2 {
     .page-heading { padding: 55px 7vw; }
     .hero-image { min-height: 300px; }
     .hero-copy { padding: 48px 7vw; }
+    .media-section { padding: 55px 7vw; }
     .cards { grid-template-columns: 1fr; padding-left: 7vw; padding-right: 7vw; }
     .card img { height: 240px; }
     .intro { padding: 55px 7vw; }

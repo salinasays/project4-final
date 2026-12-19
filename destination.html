@@ -28,6 +28,13 @@
             </div>
         </section>
         <section class="city-gallery" id="cityGallery" aria-label="Destination photos"></section>
+        <section class="media-section" id="cityVideoSection" aria-labelledby="city-video-title" hidden>
+            <h2 id="city-video-title">Tokyo in motion</h2>
+            <video class="site-video" controls preload="metadata" poster="assets/japan/tokyo1.jpg">
+                <source src="assets/japan/tokyo1a.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+        </section>
     </main>
     <footer class="footer">Best Bites Around the World · Favorite bites from places I've visited</footer>
     <script>
@@ -77,6 +84,10 @@
         document.querySelector("#cityCountry").textContent = city.country;
         document.querySelector("#cityHeading").textContent = `A favorite bite from ${city.title}.`;
         document.querySelector("#cityCopy").textContent = `My personal food notes and favorite bites from ${city.title}, ${city.country}.`;
+
+        if (slug === "tokyo") {
+            document.querySelector("#cityVideoSection").hidden = false;
+        }
 
         city.images.forEach((image, index) => {
             const figure = document.createElement("figure");

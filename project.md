@@ -25,7 +25,7 @@
 - The City Bite Detail page is a shared template populated from `destination.html?city=slug`.
 - Favorite Bites is a fixed ranking of the author's top five bites rather than a filtered collection: Kru, Madrid, Guangzhou, Tokyo 1 and Taipei.
 - Places I've Visited includes 18 destinations: NYC, Mexico City, Madrid, Barcelona, Tokyo, Kyoto, Paris, New Orleans, London, Oslo, Malmo, Copenhagen, Dublin, Galway, Guangzhou, Taipei, Singapore and Hong Kong.
-- Media includes local photographs from destination folders, with equal-size gallery images and captions. One additional media type (a map or embedded map) is still planned.
+- Media includes local photographs from destination folders, with equal-size gallery images and captions. The project includes `assets/japan/tokyo1a.mp4`, featured on the Home and Tokyo pages. One additional media type (a map or embedded map) is still planned.
 - Repeated components include destination cards, ranked bite cards and the main header/footer.
 - The interaction is search and select filters on the Places I've Visited page; Favorite Bites presents a fixed ranked list.
 

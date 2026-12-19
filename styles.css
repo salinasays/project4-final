@@ -1,10 +1,12 @@
+@import "tokens.css";
+
 :root {
-    --wine: #5a0907;
-    --wine-dark: #350302;
-    --cream: #f7f3ed;
-    --pink: #ead7d4;
-    --gold: #b69b57;
-    --ink: #241816;
+    --wine: var(--color-wine);
+    --wine-dark: var(--color-wine-dark);
+    --cream: var(--color-cream);
+    --pink: var(--color-pink);
+    --gold: var(--color-gold);
+    --ink: var(--color-ink);
 }
 
 * { box-sizing: border-box; }

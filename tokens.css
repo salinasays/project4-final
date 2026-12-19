@@ -1,0 +1,27 @@
+:root {
+    --color-wine: #5a0907;
+    --color-wine-dark: #350302;
+    --color-cream: #f7f3ed;
+    --color-pink: #ead7d4;
+    --color-gold: #b69b57;
+    --color-ink: #241816;
+    --color-white: #ffffff;
+
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-sans: Arial, Helvetica, sans-serif;
+
+    --text-eyebrow-size: 0.72rem;
+    --text-nav-size: 0.82rem;
+
+    --space-card: 22px;
+    --space-section: 90px;
+    --space-section-inline: 8vw;
+    --space-header-inline: 5vw;
+    --gap-card: 24px;
+
+    --hero-min-height: 520px;
+    --header-height: 78px;
+    --border-thin: 1px;
+    --radius-none: 0;
+    --shadow-none: none;
+}

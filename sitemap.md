@@ -5,30 +5,53 @@
 | Page title | Filename |
 | --- | --- |
 | Home | `index.html` |
-| About | `about.html` |
-| Page | `page_name.html` |
-| Page | `page_name.html` |
-
-Replace both placeholder titles and filenames. Use a unique filename for each page. Add rows for any additional pages.
+| About Me | `about.html` |
+| Places I've Visited | `cities.html` |
+| City Bite Detail | `destination.html?city=slug` |
+| Favorite Bites | `favorites.html` |
 
 ## Page Content
 
 ### Home
 
--
+- Large editorial hero featuring the working title and `images/nyc/Kru.jpg`.
+- Short introduction to the food-focused travel guide.
+- Three repeated feature cards: Places I've Visited, a city-detail entry, and Favorite Bites.
+- Primary links to About and the featured content.
+- No filter on this page.
 
 ### About
 
--
+- Personal introduction and statement of purpose: documenting favorite bites from places visited.
+- Editorial image and a short statement about the guide's food-first approach.
 
-### [First additional page title]
+### Places I've Visited
 
--
+- Overview cards linking to places and the bites associated with them.
+- Destinations: NYC, Mexico City, Madrid, Barcelona, Tokyo, Kyoto, Paris, New Orleans, London, Oslo, Malmo, Copenhagen, Dublin, Galway, Guangzhou, Taipei, Singapore and Hong Kong.
+- Repeated destination cards with city, country and food-focused description.
+- Interactive search and country filter.
+- Live result count, reset control and empty state.
 
-### [Second additional page title]
+### City Bite Detail
 
--
+- Shared `destination.html` template selected by a `city` query parameter.
+- Dedicated city detail for NYC, Mexico City, Madrid, Barcelona, Tokyo, Kyoto, Paris, New Orleans, London, Oslo, Malmo, Copenhagen, Dublin, Galway, Guangzhou, Taipei, Singapore and Hong Kong.
+- Displays a featured image, city/country copy and a photo gallery from the applicable `images` folder.
+- Gallery photos are uniformly sized and have configurable captions.
+- Cards from Places I've Visited open the matching city detail.
+- City Bite Detail is not in the main menu.
 
-List the interactive element under the page where it will appear.
+### Favorite Bites
+
+- A ranked list of the author's five favorite bites: 1. Kru, 2. Madrid, 3. Guangzhou, 4. Tokyo 1, 5. Taipei.
+- Five repeated ranking cards with rank number, image, destination label, bite title and description.
+- No filter or reset control; ranking is fixed.
 
 ## Navigation
+
+- Main navigation appears in the header on every page.
+- Wide navigation shows Home, About, Places and Favorite Bites.
+- City Bite Detail remains available from destination cards but is not a main-menu item.
+- On narrow screens, navigation wraps while remaining visible.
+- Place and bite cards and primary calls to action link to related pages.

@@ -29,9 +29,9 @@
         </section>
         <section class="city-gallery" id="cityGallery" aria-label="Destination photos"></section>
         <section class="media-section" id="cityVideoSection" aria-labelledby="city-video-title" hidden>
-            <h2 id="city-video-title">Tokyo in motion</h2>
-            <video class="site-video" controls preload="metadata" poster="assets/japan/tokyo1.jpg">
-                <source src="assets/japan/tokyo1a.mp4" type="video/mp4">
+            <h2 id="city-video-title">City in motion</h2>
+            <video id="cityVideo" class="site-video" controls preload="metadata">
+                <source id="cityVideoSource" src="" type="video/mp4">
                 Your browser does not support the video element.
             </video>
         </section>
@@ -87,6 +87,13 @@
 
         if (slug === "tokyo") {
             document.querySelector("#cityVideoSection").hidden = false;
+            document.querySelector("#city-video-title").textContent = "Tokyo in motion";
+        } else if (slug === "oslo") {
+            document.querySelector("#cityVideoSection").hidden = false;
+            document.querySelector("#city-video-title").textContent = "Oslo in motion";
+            document.querySelector("#cityVideo").poster = "assets/Scandinavia/Oslo.jpg";
+            document.querySelector("#cityVideoSource").src = "assets/Scandinavia/oslovid.mp4";
+            document.querySelector("#cityVideo").load();
         }
 
         city.images.forEach((image, index) => {

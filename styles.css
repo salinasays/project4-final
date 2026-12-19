@@ -27,13 +27,16 @@ a { color: inherit; }
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 24px;
     padding: 0 5vw;
     background: var(--wine);
     color: white;
 }
 
 .brand {
+    flex: 0 1 auto;
     font-size: 1.15rem;
+    line-height: 1.15;
     font-weight: bold;
     letter-spacing: .08em;
     text-decoration: none;
@@ -42,6 +45,8 @@ a { color: inherit; }
 
 .site-nav {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: clamp(18px, 3vw, 48px);
 }
 
@@ -366,35 +371,68 @@ h2 {
     text-align: center;
 }
 
+@media (max-width: 1050px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rank-card { grid-template-columns: 90px 220px minmax(0, 1fr); }
+    .rank-card img { width: 220px; }
+    .city-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 850px) {
-    .site-header { height: auto; min-height: 78px; align-items: flex-start; gap: 20px; padding-top: 24px; padding-bottom: 24px; }
+    .site-header { height: auto; min-height: 78px; align-items: center; gap: 16px 24px; padding-top: 18px; padding-bottom: 18px; }
     .site-nav { flex-wrap: wrap; justify-content: flex-end; gap: 12px 20px; }
     .hero, .intro, .split, .destination-grid { grid-template-columns: 1fr; }
     .hero-image { min-height: 380px; grid-row: 1; }
     .hero-copy { padding: 55px 7vw; }
-    .cards { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .intro { gap: 20px; padding: 65px 7vw; }
     .section { padding: 65px 7vw; }
     .list-grid { grid-template-columns: 1fr; }
-    .city-gallery { grid-template-columns: repeat(2, 1fr); }
-    .rank-card { grid-template-columns: 90px 220px 1fr; }
-    .rank-card img { width: 220px; }
+    .destination-grid { gap: 28px; }
+    .destination-grid img { height: 480px; }
+    .destination-grid h2 { font-size: clamp(2.5rem, 8vw, 3.5rem); }
+    .city-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 65px 7vw; }
+    .rank-card { grid-template-columns: 80px 200px minmax(0, 1fr); }
+    .rank-card img { width: 200px; }
     .filter-panel { grid-template-columns: 1fr 1fr; }
     .filter-panel .filter-field:first-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 560px) {
-    .site-header { flex-direction: column; }
-    .site-nav { justify-content: flex-start; }
-    h1 { font-size: 3.5rem; }
+    .site-header { flex-direction: column; align-items: flex-start; }
+    .brand { font-size: 1rem; }
+    .site-nav { justify-content: flex-start; gap: 10px 16px; }
+    .site-nav a { font-size: .78rem; }
+    h1 { font-size: clamp(3rem, 15vw, 3.5rem); }
+    h2 { font-size: clamp(2.2rem, 11vw, 3.1rem); }
+    .page-heading { padding: 55px 7vw; }
     .hero-image { min-height: 300px; }
+    .hero-copy { padding: 48px 7vw; }
+    .cards { grid-template-columns: 1fr; padding-left: 7vw; padding-right: 7vw; }
+    .card img { height: 240px; }
+    .intro { padding: 55px 7vw; }
+    .quote { padding: 55px 7vw; }
+    .split img { min-height: 320px; }
+    .split-copy { padding: 55px 7vw; }
+    .destination-grid { padding: 55px 7vw; }
+    .destination-grid img { height: 360px; }
     .list-card { grid-template-columns: 120px 1fr; }
     .list-card img { width: 120px; height: 150px; }
-    .rank-card { grid-template-columns: 70px 1fr; }
-    .rank-number { grid-row: 1 / span 2; }
+    .rank-card { grid-template-columns: 64px 1fr; }
+    .rank-number { grid-row: 1; align-self: start; padding-top: 20px; }
     .rank-card img { width: 100%; height: 240px; }
     .rank-copy { grid-column: 1 / -1; }
-    .city-gallery { grid-template-columns: 1fr; }
+    .rank-copy { padding: 24px; }
+    .rank-copy h2 { font-size: 2rem; }
+    .city-gallery { grid-template-columns: 1fr; padding: 55px 7vw; }
+    .city-photo img { height: 260px; }
     .filter-panel { grid-template-columns: 1fr; }
     .filter-panel .filter-field:first-child { grid-column: auto; }
+}
+
+@media (max-width: 380px) {
+    .site-nav { gap: 8px 12px; }
+    .hero-copy { padding-left: 6vw; padding-right: 6vw; }
+    .card img, .city-photo img { height: 220px; }
+    .destination-grid img { height: 300px; }
 }

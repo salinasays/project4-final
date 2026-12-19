@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Bite Guide | Best Bites Around the World</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">Best Bites Around the World</a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a><a href="about.html">About</a><a href="cities.html">Places</a><a href="favorites.html">Favorite Bites</a>
+        </nav>
+    </header>
+    <main>
+        <header class="page-heading">
+            <span class="eyebrow" id="cityEyebrow">City bite guide</span>
+            <h1 id="cityTitle">Favorite bites</h1>
+        </header>
+        <section class="destination-grid">
+            <img id="cityFeature" src="" alt="">
+            <div>
+                <span class="eyebrow" id="cityCountry"></span>
+                <h2 id="cityHeading">A favorite bite from this place.</h2>
+                <p id="cityCopy">Personal notes and favorite bites from this destination.</p>
+                <a class="button dark" href="favorites.html">Find more favorite bites</a>
+            </div>
+        </section>
+        <section class="city-gallery" id="cityGallery" aria-label="Destination photos"></section>
+    </main>
+    <footer class="footer">Best Bites Around the World · Favorite bites from places I've visited</footer>
+    <script>
+        const cityData = {
+            nyc: { title: "NYC", country: "United States", folder: "images/nyc/", images: [
+                { file: "Kru.jpg", caption: "A favorite bite at Kru." },
+                { file: "fong on.jpg", caption: "A memorable stop at Fong On." },
+                { file: "pani puri.jpg", caption: "Pani puri and a bright burst of flavor." },
+                { file: "raku.jpg", caption: "A noodle or small-dish favorite at Raku." }
+            ] },
+            "mexico-city": { title: "Mexico City", country: "Mexico", folder: "images/CDMX/", images: [
+                { file: "CDMx.jpg", caption: "A favorite food memory from Mexico City." },
+                { file: "CDMX2.jpg", caption: "Another bite worth remembering." },
+                { file: "CDMX4.jpg", caption: "A Mexico City meal from the trip." },
+                { file: "CDMX6.jpg", caption: "A favorite neighborhood food stop." },
+                { file: "CDMx5.jpg", caption: "A dish, market or table from CDMX." },
+                { file: "CdMx3.jpg", caption: "A Mexico City favorite." },
+                { file: "Loup.jpg", caption: "A memorable meal at Loup." },
+                { file: "gabo1.jpg", caption: "A favorite bite from the Gabo set." },
+                { file: "gabo2.jpg", caption: "Another food memory from Mexico City." },
+                { file: "gabo3.jpg", caption: "A final favorite from the CDMX collection." }
+            ] },
+            madrid: { title: "Madrid", country: "Spain", folder: "images/madrid/", images: ["madrid.jpg"] },
+            barcelona: { title: "Barcelona", country: "Spain", folder: "images/barcelona/", images: ["BCN.jpg", "paella.jpg", "paella2.jpg"] },
+            tokyo: { title: "Tokyo", country: "Japan", folder: "images/japan/", images: ["tokyo.jpg", "tokyo1.jpg", "tokyo2.jpg", "tokyo3.jpg"] },
+            kyoto: { title: "Kyoto", country: "Japan", folder: "images/japan/", images: ["kyoto.jpg"] },
+            paris: { title: "Paris", country: "France", folder: "images/", images: ["paris.jpg"] },
+            "new-orleans": { title: "New Orleans", country: "United States", folder: "images/", images: ["new orleans.jpg"] },
+            london: { title: "London", country: "United Kingdom", folder: "images/", images: ["london.jpg", "london1.jpg"] },
+            oslo: { title: "Oslo", country: "Norway", folder: "images/Scandinavia/", images: ["Oslo.jpg"] },
+            malmo: { title: "Malmo", country: "Sweden", folder: "images/Scandinavia/", images: ["malmo.jpg"] },
+            copenhagen: { title: "Copenhagen", country: "Denmark", folder: "images/Scandinavia/", images: ["CPH.jpg"] },
+            dublin: { title: "Dublin", country: "Ireland", folder: "images/ireland/", images: ["dublin.jpg", "dublin2.jpg"] },
+            galway: { title: "Galway", country: "Ireland", folder: "images/ireland/", images: ["galway.jpg", "spice bag.jpg"] },
+            guangzhou: { title: "Guangzhou", country: "China", folder: "images/guangzhou/", images: ["guangzhou.jpg", "guangzhou2.jpg", "guangzhou3.jpg"] },
+            taipei: { title: "Taipei", country: "Taiwan", folder: "images/asia/", images: ["taipei.jpg", "taipei2.jpg"] },
+            singapore: { title: "Singapore", country: "Singapore", folder: "images/asia/", images: ["singapore.jpg"] },
+            "hong-kong": { title: "Hong Kong", country: "China", folder: "images/asia/", images: ["HK.jpg", "macau.jpg"] }
+        };
+
+        const slug = new URLSearchParams(window.location.search).get("city") || "nyc";
+        const city = cityData[slug] || cityData.nyc;
+        const gallery = document.querySelector("#cityGallery");
+        document.title = `${city.title} | Best Bites Around the World`;
+        document.querySelector("#cityEyebrow").textContent = `${city.title} bite guide`;
+        document.querySelector("#cityTitle").textContent = `Favorite bites in ${city.title}`;
+        document.querySelector("#cityCountry").textContent = city.country;
+        document.querySelector("#cityHeading").textContent = `A favorite bite from ${city.title}.`;
+        document.querySelector("#cityCopy").textContent = `My personal food notes and favorite bites from ${city.title}, ${city.country}.`;
+
+        city.images.forEach((image, index) => {
+            const figure = document.createElement("figure");
+            figure.className = "city-photo";
+ 
+            const photo = document.createElement("img");
+            photo.src = `${city.folder}${typeof image === "string" ? image : image.file}`;
+            photo.alt = `${city.title} favorite bite ${index + 1}`;
+
+            const caption = document.createElement("figcaption");
+            caption.textContent = typeof image === "string"
+                ? `${city.title} favorite bite ${index + 1}`
+                : image.caption;
+
+            figure.append(photo, caption);
+            gallery.appendChild(figure);
+        });
+
+        const feature = document.querySelector("#cityFeature");
+        const featureImage = city.images[0];
+        feature.src = `${city.folder}${typeof featureImage === "string" ? featureImage : featureImage.file}`;
+        feature.alt = `${city.title} favorite bite`;
+    </script>
+</body>
+</html>
